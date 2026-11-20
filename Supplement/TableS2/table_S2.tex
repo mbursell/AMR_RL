@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Policy & \shortstack{Discounted\\return} & \shortstack{Difference\\from SAC} & \shortstack{Mean\\treatment} & \shortstack{Mean\\resistance} \\
+\midrule
+\multicolumn{5}{l}{\textit{$f_c = 0.2$, $f_b = 0.2$}} \\
+SAC          & $2.421 \pm 0.007$ & ---                & 1.00 & 0.98 \\
+VI least     & $2.421 \pm 0.007$ & $0.000 \pm 0.000$  & 1.00 & 0.98 \\
+VI best      & $2.421 \pm 0.007$ & $0.000 \pm 0.000$  & 1.00 & 0.98 \\
+Fixed (1.0)  & $2.421 \pm 0.007$ & $0.000 \pm 0.000$  & 1.00 & 0.98 \\
+\midrule
+\multicolumn{5}{l}{\textit{$f_c = 0.8$, $f_b = 0.2$}} \\
+SAC          & $3.167 \pm 0.049$ & ---                & 0.88 & 0.29 \\
+VI least     & $3.414 \pm 0.031$ & $+0.246 \pm 0.043$ & 0.91 & 0.18 \\
+VI best      & $3.442 \pm 0.028$ & $+0.275 \pm 0.039$ & 0.91 & 0.17 \\
+Fixed (0.8)  & $2.730 \pm 0.003$ & $-0.437 \pm 0.049$ & 0.80 & 0.63 \\
+\midrule
+\multicolumn{5}{l}{\textit{$f_c = 0.2$, $f_b = 0.8$}} \\
+SAC          & $1.867 \pm 0.004$ & ---                & 0.19 & 0.54 \\
+VI least     & $1.866 \pm 0.005$ & $0.000 \pm 0.003$  & 0.18 & 0.42 \\
+VI best      & $1.856 \pm 0.006$ & $-0.011 \pm 0.005$ & 0.05 & 0.98 \\
+Fixed (0.2)  & $1.842 \pm 0.002$ & $-0.024 \pm 0.004$ & 0.20 & 0.63 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Value iteration and SAC policies evaluated on the same simulations.} Discounted return (mean $\pm$ SE) over the 100 seeded evaluation simulations ($T = 200$, $\Delta t = 5$, $\gamma = 0.8$). Difference from SAC is paired over simulations. VI: value iteration using both the fraction of uninfected hosts and the frequency of resistance; VI least is the lowest treatment fraction not distinguishable from the best at 95\% confidence (the policy shown in Fig.~3), and VI best is the treatment fraction with the highest estimated value. Fixed: the best constant treatment fraction (in parentheses). Mean treatment and mean resistance are the treatment fraction and the frequency of resistance averaged over all decision steps.}
+\label{tab:vi_comparison}
+\end{table}
